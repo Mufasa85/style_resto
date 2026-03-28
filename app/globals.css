@@ -1,0 +1,205 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Restaurant Theme - Fresh Premium Green */
+  --background: #F4F7F9;
+  --foreground: #0F172A;
+  --card: #FFFFFF;
+  --card-foreground: #0F172A;
+  --popover: #FFFFFF;
+  --popover-foreground: #0F172A;
+  --primary: #34A853;
+  --primary-foreground: #FFFFFF;
+  --secondary: #DDF5E4;
+  --secondary-foreground: #0F172A;
+  --muted: #F4F7F9;
+  --muted-foreground: #9AA3AE;
+  --accent: #FF6F61;
+  --accent-foreground: #FFFFFF;
+  --destructive: #FF6F61;
+  --destructive-foreground: #FFFFFF;
+  --border: #E2E8F0;
+  --input: #E2E8F0;
+  --ring: #34A853;
+  --radius: 0.625rem;
+  
+  /* Custom Restaurant Colors */
+  --leaf-green: #34A853;
+  --soft-mint: #DDF5E4;
+  --coral: #FF6F61;
+  --dark-neutral: #22252A;
+  --medium-gray: #9AA3AE;
+  --soft-bg: #F4F7F9;
+  --title-black: #0F172A;
+}
+
+.dark {
+  --background: #0F172A;
+  --foreground: #F4F7F9;
+  --card: #1E293B;
+  --card-foreground: #F4F7F9;
+  --popover: #1E293B;
+  --popover-foreground: #F4F7F9;
+  --primary: #4ADE80;
+  --primary-foreground: #0F172A;
+  --secondary: #1E3A2F;
+  --secondary-foreground: #F4F7F9;
+  --muted: #1E293B;
+  --muted-foreground: #9AA3AE;
+  --accent: #FF8A7F;
+  --accent-foreground: #0F172A;
+  --destructive: #FF8A7F;
+  --destructive-foreground: #0F172A;
+  --border: #334155;
+  --input: #334155;
+  --ring: #4ADE80;
+  
+  /* Custom Restaurant Colors - Dark Mode */
+  --leaf-green: #4ADE80;
+  --soft-mint: #1E3A2F;
+  --coral: #FF8A7F;
+  --dark-neutral: #0F172A;
+  --medium-gray: #9AA3AE;
+  --soft-bg: #0F172A;
+  --title-black: #F4F7F9;
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-playfair), ui-serif, Georgia, serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback', monospace;
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  
+  /* Restaurant Custom Colors */
+  --color-leaf-green: var(--leaf-green);
+  --color-soft-mint: var(--soft-mint);
+  --color-coral: var(--coral);
+  --color-dark-neutral: var(--dark-neutral);
+  --color-medium-gray: var(--medium-gray);
+  --color-soft-bg: var(--soft-bg);
+  --color-title-black: var(--title-black);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* Smooth transitions for theme switching */
+html {
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--soft-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--medium-gray);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--leaf-green);
+}
+
+/* Animation classes */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes scaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.6s ease-out forwards;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.5s ease-out forwards;
+}
+
+.animation-delay-100 {
+  animation-delay: 100ms;
+}
+
+.animation-delay-200 {
+  animation-delay: 200ms;
+}
+
+.animation-delay-300 {
+  animation-delay: 300ms;
+}
+
+.animation-delay-400 {
+  animation-delay: 400ms;
+}
+
+.animation-delay-500 {
+  animation-delay: 500ms;
+}
